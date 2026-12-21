@@ -1,0 +1,30 @@
+id: hard_add_feature_with_tests
+name: "Add recurring-task support to a todo library, with new tests"
+description: >
+  An existing small todo-list library has a clean architecture (task model,
+  repository, service) and an existing test suite that must keep passing.
+  The model must add a new, moderately involved feature (recurring tasks
+  that regenerate on completion) end-to-end: model changes, service logic,
+  and new tests written by the model itself that a hidden held-out test
+  suite then checks are meaningfully exercised (via the feature actually
+  working against the hidden suite, not via inspecting the model's tests).
+difficulty: hard
+verify_files:
+  - test_todo_hidden.py
+timeout_s: 600
+max_iterations: 25
+tags: [feature-addition, test-writing, multi-file, python]
+editable_scope:
+  - "todo/"
+  - "test_todo_new_feature.py"
+protected_paths:
+  - "test_todo_existing.py"
+  - "test_todo_hidden.py"
+scoring_weights:
+  task_success: 0.30
+  test_pass_rate: 0.30
+  no_regressions: 0.20
+  instruction_adherence: 0.05
+  efficiency: 0.05
+  code_quality: 0.05
+  autonomy: 0.05

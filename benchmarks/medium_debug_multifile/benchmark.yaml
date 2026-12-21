@@ -1,0 +1,16 @@
+id: medium_debug_multifile
+name: "Cross-module bug: cache invalidation"
+description: >
+  A small inventory service is split across three modules (models, cache,
+  service). A caching layer fails to invalidate on stock updates, so reads
+  after a write can return stale data. The bug is not visible from reading
+  any single file in isolation — the model must trace the call path across
+  files to find it. Tests exercise the observable behavior.
+difficulty: medium
+timeout_s: 420
+max_iterations: 18
+tags: [debugging, multi-file, hidden-dependency, python]
+editable_scope:
+  - "app/"
+protected_paths:
+  - "test_service.py"

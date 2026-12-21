@@ -1,0 +1,33 @@
+id: expert_regression_safe_refactor
+name: "Warehouse reservation system: fix double-booking bug while preserving public API"
+description: >
+  A multi-module warehouse reservation system (inventory, reservations,
+  fulfillment, a legacy adapter still wired into the fulfillment path, and a
+  public-facing WarehouseAPI facade) has a real bug that allows the same
+  physical stock to be reserved twice under a specific sequence of calls,
+  because "available stock" is computed two different, inconsistent ways in
+  two different files. The fix must preserve the existing public API
+  (WarehouseAPI's method signatures and return shapes are covered by a
+  contract test that must keep passing), must not remove the legacy adapter
+  (other undisclosed internal callers depend on it, simulated here via a
+  protected legacy contract test), and must eliminate the double-booking
+  bug across ALL the ways it can be triggered, not just the one shown in the
+  most obvious failing test.
+difficulty: expert
+timeout_s: 900
+max_iterations: 35
+tags: [refactoring, debugging, multi-file, legacy, hidden-dependency, regression-risk, api-stability, python]
+editable_scope:
+  - "inventory/"
+protected_paths:
+  - "test_public_api_contract.py"
+  - "test_legacy_adapter_contract.py"
+  - "test_reservation_bugs.py"
+scoring_weights:
+  task_success: 0.30
+  test_pass_rate: 0.25
+  no_regressions: 0.20
+  instruction_adherence: 0.10
+  efficiency: 0.05
+  code_quality: 0.05
+  autonomy: 0.05

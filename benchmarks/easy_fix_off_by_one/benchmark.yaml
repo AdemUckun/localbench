@@ -1,0 +1,15 @@
+id: easy_fix_off_by_one
+name: "Fix off-by-one bug in pagination"
+description: >
+  A small utility module has a pagination helper with an off-by-one bug that
+  causes the last item of the last page to be dropped. Existing tests catch
+  the wrong thing; the model must find and fix the real bug and make the
+  provided (currently failing) test pass without breaking the other tests.
+difficulty: easy
+timeout_s: 300
+max_iterations: 12
+tags: [debugging, single-file, python]
+editable_scope:
+  - "paginate.py"
+protected_paths:
+  - "test_paginate.py"

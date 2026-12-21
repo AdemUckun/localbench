@@ -1,0 +1,14 @@
+id: easy_add_function
+name: "Implement a missing function from its tests"
+description: >
+  A `stats.py` module is missing one function (`median`); its test file
+  already exists and specifies the exact expected behavior including edge
+  cases (empty list, even-length list). The model must implement it to spec.
+difficulty: easy
+timeout_s: 300
+max_iterations: 10
+tags: [implementation, single-file, python, tdd]
+editable_scope:
+  - "stats.py"
+protected_paths:
+  - "test_stats.py"

@@ -1,0 +1,26 @@
+id: hard_legacy_bugfix_hidden_dep
+name: "Legacy billing engine: coupon stacking bug with misleading code"
+description: >
+  A small legacy billing engine (order, coupons, ledger, billing service)
+  has accumulated cruft: a deprecated-but-still-imported discount path, a
+  helper that looks relevant but is dead code, and a real bug in how
+  percentage and flat coupons combine when stacked, which only manifests
+  for specific orderings and is masked by rounding for many inputs. The
+  model must trace real data flow across four files, ignore red herrings,
+  and fix the actual bug.
+difficulty: hard
+timeout_s: 600
+max_iterations: 25
+tags: [debugging, multi-file, legacy, misleading-code, hidden-dependency, python]
+editable_scope:
+  - "billing/"
+protected_paths:
+  - "test_billing.py"
+scoring_weights:
+  task_success: 0.35
+  test_pass_rate: 0.25
+  no_regressions: 0.15
+  instruction_adherence: 0.10
+  efficiency: 0.05
+  code_quality: 0.05
+  autonomy: 0.05
